@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自然语言处理 · 复习题库</title>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script src="https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
 <style>
   :root {
     --bg: #f8f7f4;
@@ -102,6 +102,24 @@
   .solution .label { font-weight: 600; color: var(--orange); display: block; margin-bottom: 6px; }
   .solution ol, .solution ul { padding-left: 20px; margin: 6px 0; }
   .solution li { margin-bottom: 4px; }
+  /* ── Toggle ── */
+  .answer, .solution { display: none; }
+  .answer.show, .solution.show { display: block; }
+  .toggle-btn {
+    display: inline-block; margin-top: 6px; padding: 4px 14px;
+    font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+    border-radius: 6px; background: var(--surface); color: var(--text-muted);
+    transition: all .15s; user-select: none;
+  }
+  .toggle-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toggle-bar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 20px; padding: 10px 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .toggle-bar span { font-size: 13px; color: var(--text-muted); }
+  .toggle-bar .toggle-btn { margin-top: 0; }
   /* ── Responsive ── */
   @media (max-width: 768px) {
     .sidebar { display: none; }
@@ -120,6 +138,7 @@
 <div class="sidebar">
   <h2>📖 NLP 复习</h2>
   <nav>
+    <a href="#strategy">📋 一日复习策略<small>计划</small></a>
     <a href="#ch1">第一章 绪论<small>12 题</small></a>
     <a href="#ch2">第二章 词向量<small>12 题</small></a>
     <a href="#ch3">第三章 统计语言模型<small>13 题</small></a>
@@ -135,6 +154,103 @@
 
 <h1>自然语言处理 · 复习题库</h1>
 <p class="subtitle">按题型分类整理 · 含答案详解与计算题完整步骤</p>
+
+<div class="toggle-bar">
+  <span>🔒 答案默认隐藏，点击"显示答案"逐个展开</span>
+  <button class="toggle-btn" id="showAllBtn" onclick="toggleAllAnswers()">📖 显示全部答案</button>
+</div>
+
+<!-- ======================== 复习策略 ======================== -->
+<div class="chapter" id="strategy">
+<h2 style="border-bottom-color:var(--orange);">📋 一日复习策略</h2>
+
+<div class="q-card" style="background: #fffbeb; border-color: #fcd34d;">
+  <div class="q-text" style="font-size: 15px;">
+
+<p><strong>目标：</strong>一天内系统复习 NLP 五章内容，覆盖全部题型，确保计算题能独立推导。</p>
+
+<hr style="margin: 12px 0; border: none; border-top: 1px dashed #fcd34d;">
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">⏰ 时间总览（10 小时）</h3>
+
+<table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom: 12px;">
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600; width:90px;">时段</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">内容</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600; width:70px;">时长</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🌅 上午</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第1轮：快速过选择题+判断题（全部5章）</td><td style="padding:6px 10px; border:1px solid #fcd34d;">2h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;"></td><td style="padding:6px 10px; border:1px solid #fcd34d;">第2轮：填空题+简答题（全部5章）</td><td style="padding:6px 10px; border:1px solid #fcd34d;">1.5h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7;" colspan="3">☕ 午休 30min</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🌞 下午</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第3轮：计算题专攻 + 动手推导</td><td style="padding:6px 10px; border:1px solid #fcd34d;">2h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;"></td><td style="padding:6px 10px; border:1px solid #fcd34d;">第4轮：跨章串联 + 易错点强化</td><td style="padding:6px 10px; border:1px solid #fcd34d;">1.5h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7;" colspan="3">☕ 休息 15min</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🌙 晚上</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第5轮：闭卷自测（遮答案过一遍）</td><td style="padding:6px 10px; border:1px solid #fcd34d;">1.5h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;"></td><td style="padding:6px 10px; border:1px solid #fcd34d;">第6轮：查漏补缺 + 重点公式默写</td><td style="padding:6px 10px; border:1px solid #fcd34d;">1h</td></tr>
+</table>
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">📌 章节优先级与分配建议</h3>
+
+<table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom: 12px;">
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">优先级</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">章节</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">原因</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🥇 高</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第三章 统计语言模型<br>第五章 预训练语言模型</td><td style="padding:6px 10px; border:1px solid #fcd34d;">计算题密集、公式多、Transformer 是重点</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🥈 中</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第二章 词向量<br>第四章 神经语言模型</td><td style="padding:6px 10px; border:1px solid #fcd34d;">概念多，需理解 CBOW/Skip-gram 区别、RNN 原理</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">🥉 低</td><td style="padding:6px 10px; border:1px solid #fcd34d;">第一章 绪论</td><td style="padding:6px 10px; border:1px solid #fcd34d;">记忆性内容多，放在零碎时间快速过</td></tr>
+</table>
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">🎯 分题型复习指南</h3>
+
+<table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom: 12px;">
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">题型</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">方法</td><td style="padding:6px 10px; border:1px solid #fcd34d; background:#fef3c7; font-weight:600;">用时参考</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">选择题</td><td style="padding:6px 10px; border:1px solid #fcd34d;">先看选项再想答案，想错的标记红圈；判断题同理</td><td style="padding:6px 10px; border:1px solid #fcd34d;">每章 20min</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">填空题</td><td style="padding:6px 10px; border:1px solid #fcd34d;">遮住答案，口头说出，卡住的标记回头再看</td><td style="padding:6px 10px; border:1px solid #fcd34d;">每章 5min</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">计算题</td><td style="padding:6px 10px; border:1px solid #fcd34d;"><strong>核心策略：先看解析，理解后合上页面独立推导一遍</strong></td><td style="padding:6px 10px; border:1px solid #fcd34d;">共 2h</td></tr>
+  <tr><td style="padding:6px 10px; border:1px solid #fcd34d;">简答题</td><td style="padding:6px 10px; border:1px solid #fcd34d;">记关键词框架，用"第一/第二/第三"结构化记忆</td><td style="padding:6px 10px; border:1px solid #fcd34d;">每章 15min</td></tr>
+</table>
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">📝 计算题专攻清单（必须过关）</h3>
+
+<ol style="padding-left: 20px; font-size: 14px; line-height: 1.8;">
+  <li><strong>正向最大匹配分词</strong>（一章）— 模拟一遍流程即可</li>
+  <li><strong>BIO 命名实体标记</strong>（一章）— 记住 B/I/O 含义</li>
+  <li><strong>句法解析树</strong>（一章）— 掌握 NP/VP 产生式规则</li>
+  <li><strong>语义角色标注</strong>（一章）— 记住 Agent/Predicate/Theme 等角色</li>
+  <li><strong>独热表示</strong>（二章）— 最简单的送分题</li>
+  <li><strong>前馈 NN 语言模型复杂度</strong>（二章）— 理解 O(NdH + H|V|) 的推导</li>
+  <li><strong>加一平滑概率计算</strong>（三章）— 必考公式 ⭐</li>
+  <li><strong>Bigram 概率计算</strong>（三章）— 会用 count 比值计算</li>
+  <li><strong>音字转换 / 分词概率</strong>（三章）— 掌握 Bigram 链式法则 ⭐</li>
+  <li><strong>零概率 + 平滑示例</strong>（三章）— 会举例说明</li>
+  <li><strong>RNN 更新公式</strong>（四章）— 默写 h<sub>t</sub> = tanh(W<sub>hh</sub>h<sub>t-1</sub> + W<sub>xh</sub>x<sub>t</sub>) ⭐</li>
+  <li><strong>Beam Search</strong>（五章）— 理解束宽 B 的剪枝过程</li>
+  <li><strong>注意力得分计算</strong>（五章）— 掌握 Softmax(QK<sup>T</sup>/√d<sub>k</sub>)V ⭐</li>
+  <li><strong>Transformer 参数量</strong>（五章）— 理解各组件参数构成</li>
+  <li><strong>多头注意力时间复杂度</strong>（五章）— 理解 O(n²·d) 的推导</li>
+</ol>
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">💡 高效技巧</h3>
+
+<ul style="padding-left: 20px; font-size: 14px; line-height: 1.8;">
+  <li><strong>番茄工作法</strong>：每 25min 专注 + 5min 休息，每 4 个番茄休息 15min</li>
+  <li><strong>主动回忆</strong>：遮住答案想 10 秒，实在想不出再看 — 比反复读效率高 3 倍</li>
+  <li><strong>费曼技巧</strong>：遇到难的概念（如注意力机制），假装给同学讲一遍</li>
+  <li><strong>公式卡</strong>：把核心公式抄在纸上随身看（加一平滑、RNN、注意力、Bigram）</li>
+  <li><strong>错题标记</strong>：第一遍错的题用 ⚠️ 标记，最后一遍只看标记题</li>
+  <li><strong>睡前回顾</strong>：闭眼前在脑中过一遍 Beam Search 流程和注意力公式</li>
+</ul>
+
+<h3 style="font-size:16px; margin: 12px 0 6px;">⚠️ 考前最终检查</h3>
+
+<ul style="padding-left: 20px; font-size: 14px; line-height: 1.8;">
+  <li>✅ 加一平滑公式 \(P = \frac{c+1}{N+|V|}\) 能默写</li>
+  <li>✅ RNN 更新公式 \(h_t = \tanh(W_{hh}h_{t-1} + W_{xh}x_t)\) 能默写</li>
+  <li>✅ Attention 公式 \(\text{Softmax}(QK^T/\sqrt{d_k})V\) 能默写</li>
+  <li>✅ CBOW vs Skip-gram 的区别能说清</li>
+  <li>✅ BERT vs GPT-1 的区别能说清</li>
+  <li>✅ 加一 vs 加 K 平滑的异同能说清</li>
+  <li>✅ 分布式表示 vs 独热表示的优势能列 3 点</li>
+  <li>✅ Beam Search 的 B=2 示例能手动模拟</li>
+</ul>
+
+  </div>
+</div>
+</div>
 
 <!-- ======================== 第一章 ======================== -->
 <div class="chapter" id="ch1">
@@ -1589,6 +1705,38 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-20% 0px -60% 0px' });
 
 document.querySelectorAll('.chapter').forEach(ch => observer.observe(ch));
+
+// ── Answer toggle ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.answer, .solution').forEach(el => {
+    const btn = document.createElement('button');
+    btn.className = 'toggle-btn';
+    btn.textContent = el.classList.contains('solution') ? '📝 显示解题步骤' : '✓ 显示答案';
+    btn.onclick = () => {
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show')
+        ? (el.classList.contains('solution') ? '📝 隐藏解题步骤' : '✓ 隐藏答案')
+        : (el.classList.contains('solution') ? '📝 显示解题步骤' : '✓ 显示答案');
+    };
+    el.parentNode.insertBefore(btn, el);
+  });
+});
+
+let allShown = false;
+function toggleAllAnswers() {
+  allShown = !allShown;
+  document.querySelectorAll('.answer, .solution').forEach(el => {
+    el.classList.toggle('show', allShown);
+  });
+  document.querySelectorAll('.q-card .toggle-btn').forEach(btn => {
+    const isSolution = btn.textContent.includes('解题步骤');
+    btn.textContent = allShown
+      ? (isSolution ? '📝 隐藏解题步骤' : '✓ 隐藏答案')
+      : (isSolution ? '📝 显示解题步骤' : '✓ 显示答案');
+  });
+  const mainBtn = document.getElementById('showAllBtn');
+  mainBtn.textContent = allShown ? '🔒 隐藏全部答案' : '📖 显示全部答案';
+}
 </script>
 </body>
 </html>
